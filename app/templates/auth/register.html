@@ -1,0 +1,94 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Register Organisation | FairAttend{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <h2 class="text-center mb-2">Create Your Organisation</h2>
+
+    <p class="text-muted text-center mb-4">
+        Set up your organisation and administrator account.
+    </p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h5 class="mb-3">Organisation Details</h5>
+
+        <div class="mb-3">
+            <label for="organisation_name" class="form-label">
+                Organisation Name *
+            </label>
+            <input type="text" class="form-control"
+                   id="organisation_name" name="organisation_name"
+                   maxlength="150" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="organisation_type" class="form-label">
+                Organisation Type *
+            </label>
+            <select class="form-select" id="organisation_type"
+                    name="organisation_type" required>
+                <option value="office">Office / Company</option>
+                <option value="college">College / University</option>
+                <option value="school">School</option>
+                <option value="factory">Factory / Industry</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <hr>
+
+        <h5 class="mb-3">Administrator Details</h5>
+
+        <div class="mb-3">
+            <label for="full_name" class="form-label">Full Name *</label>
+            <input type="text" class="form-control"
+                   id="full_name" name="full_name"
+                   maxlength="150" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="employee_code" class="form-label">
+                Employee / Member ID *
+            </label>
+            <input type="text" class="form-control"
+                   id="employee_code" name="employee_code"
+                   maxlength="50" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" class="form-control"
+                   id="email" name="email" maxlength="255"
+                   autocomplete="email" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="password" class="form-label">Password *</label>
+            <input type="password" class="form-control"
+                   id="password" name="password" minlength="12"
+                   autocomplete="new-password" required>
+            <small class="text-muted">
+                Use at least 12 characters.
+            </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Create Organisation
+        </button>
+
+    </form>
+
+    <p class="text-center mt-4 mb-0">
+        Already registered?
+        <a href="{{ url_for('auth.login') }}">Log in</a>
+    </p>
+
+</div>
+
+{% endblock %}
